@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> GO Apparel - Toko Fashion Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       SOAL 1: Struktur HTML5 Semantik (5 tag semantik)
+       header, nav, main, section, footer
+       ============================================= -->
+
+  <!-- TAG SEMANTIK 1: <header> -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">👗</span>
+        <span class="logo-text">GO Apparel</span>
+      </div>
+      <!-- TAG SEMANTIK 2: <nav> -->
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="#beranda" class="active">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#beli">Beli</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- TAG SEMANTIK 3: <main> -->
+  <main>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>Fashion Terkini,<br><span>Harga Terjangkau</span></h1>
+          <p>Temukan koleksi pakaian trendi pilihan kami — dari kasual santai hingga formal elegan.</p>
+          <div class="hero-buttons">
+            <a href="#produk" class="btn btn-primary">Lihat Koleksi</a>
+            <a href="#beli" class="btn btn-outline">Beli Sekarang</a>
+          </div>
+        </div>
+        <div class="hero-image">🛍️</div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOAL 2: Kartu Produk dengan Flexbox + Media Query
+         ============================================= -->
+    <!-- TAG SEMANTIK 4: <section> -->
+    <section id="produk" class="products-section">
+      <h2 class="section-title">Produk <span>Unggulan</span></h2>
+      <p class="section-subtitle">Koleksi terbaik kami untuk kamu</p>
+
+      <div class="product-grid" id="staticProducts">
+
+        <article class="product-card">
+          <div class="product-badge">Bestseller</div>
+          <div class="product-img">🧣</div>
+          <div class="product-info">
+            <span class="product-category">Aksesori</span>
+            <h3 class="product-name">Syal Kasmir Lembut</h3>
+            <p class="product-desc">Syal mewah berbahan kasmir asli, hangat dan stylish untuk melengkapi outfit musim dingin.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 185.000</span>
+              <button class="btn-cart" onclick="addToCart('Syal Kasmir Lembut')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge new">Baru</div>
+          <div class="product-img">👠</div>
+          <div class="product-info">
+            <span class="product-category">Wanita</span>
+            <h3 class="product-name">High Heels Elegan Stiletto</h3>
+            <p class="product-desc">Sepatu hak tinggi elegan berbahan kulit sintetis premium, cocok untuk acara formal maupun semi-formal.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 379.000</span>
+              <button class="btn-cart" onclick="addToCart('High Heels Elegan Stiletto')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge sale">Sale</div>
+          <div class="product-img">🧢</div>
+          <div class="product-info">
+            <span class="product-category">Unisex</span>
+            <h3 class="product-name">Topi Snapback Urban</h3>
+            <p class="product-desc">Topi snapback gaya urban streetwear dengan bordir eksklusif, pas untuk gaya kasual sehari-hari.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 129.000</span>
+              <button class="btn-cart" onclick="addToCart('Topi Snapback Urban')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge">Bestseller</div>
+          <div class="product-img">🥼</div>
+          <div class="product-info">
+            <span class="product-category">Wanita</span>
+            <h3 class="product-name">Blazer Wanita Elegan</h3>
+            <p class="product-desc">Blazer formal berbahan tweed berkualitas tinggi, potongan modern yang mempertegas siluet profesional.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 499.000</span>
+              <button class="btn-cart" onclick="addToCart('Blazer Wanita Elegan')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge new">Baru</div>
+          <div class="product-img">👟</div>
+          <div class="product-info">
+            <span class="product-category">Unisex</span>
+            <h3 class="product-name">Sneakers Chunky Retro</h3>
+            <p class="product-desc">Sneakers tebal bergaya retro 90-an dengan sol chunky yang nyaman dan tampil beda di kerumunan.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 545.000</span>
+              <button class="btn-cart" onclick="addToCart('Sneakers Chunky Retro')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge sale">Sale</div>
+          <div class="product-img">👜</div>
+          <div class="product-info">
+            <span class="product-category">Aksesori</span>
+            <h3 class="product-name">Tas Selempang Mini Kulit</h3>
+            <p class="product-desc">Tas selempang mungil dari kulit sintetis premium dengan strap adjustable, cocok untuk acara santai dan formal.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 299.000</span>
+              <button class="btn-cart" onclick="addToCart('Tas Selempang Mini Kulit')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge">Terlaris</div>
+          <div class="product-img">🧶</div>
+          <div class="product-info">
+            <span class="product-category">Wanita</span>
+            <h3 class="product-name">Cardigan Rajut Oversize</h3>
+            <p class="product-desc">Cardigan rajut oversize dengan tekstur chunky yang cozy dan hangat, tampil stylish di segala musim.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 235.000</span>
+              <button class="btn-cart" onclick="addToCart('Cardigan Rajut Oversize')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge new">Baru</div>
+          <div class="product-img">👔</div>
+          <div class="product-info">
+            <span class="product-category">Pria</span>
+            <h3 class="product-name">Kemeja Batik Modern</h3>
+            <p class="product-desc">Kemeja batik motif kontemporer berbahan katun adem, perpaduan budaya lokal dan gaya modern masa kini.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 319.000</span>
+              <button class="btn-cart" onclick="addToCart('Kemeja Batik Modern')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-badge sale">Sale</div>
+          <div class="product-img">🩴</div>
+          <div class="product-info">
+            <span class="product-category">Unisex</span>
+            <h3 class="product-name">Sandal Slide Minimalis</h3>
+            <p class="product-desc">Sandal slide dengan desain minimalis dan sol anti-slip, ringan dan nyaman untuk aktivitas sehari-hari.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 149.000</span>
+              <button class="btn-cart" onclick="addToCart('Sandal Slide Minimalis')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOAL 3: Form Pembelian Produk
+         5 jenis input: text, email, number, select, radio
+         ============================================= -->
+    <section id="beli" class="form-section">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Form Pembelian Produk</h2>
+          <p>Isi data di bawah ini untuk melanjutkan pembelian</p>
+        </div>
+
+        <form id="orderForm" class="order-form" novalidate>
+
+          <!-- INPUT 1: text -->
+          <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap Anda"
+              required
+              minlength="3"
+              autocomplete="name"
+            />
+            <span class="error-msg" id="namaError"></span>
+          </div>
+
+          <!-- INPUT 2: email -->
+          <div class="form-group">
+            <label for="email">Alamat Email <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="contoh@email.com"
+              required
+              autocomplete="email"
+            />
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <!-- INPUT 3: number -->
+          <div class="form-group">
+            <label for="telepon">Nomor Telepon <span class="required">*</span></label>
+            <input
+              type="number"
+              id="telepon"
+              name="telepon"
+              placeholder="Masukkan nomor telepon (contoh: 081234567890)"
+              required
+              min="1"
+            />
+            <span class="error-msg" id="teleponError"></span>
+          </div>
+
+          <!-- INPUT 4: select -->
+          <div class="form-group">
+            <label for="produk">Produk yang Dipesan <span class="required">*</span></label>
+            <select id="produk" name="produk" required>
+              <option value="">-- Pilih Produk --</option>
+              <option value="syal">Syal Kasmir Lembut - Rp 185.000</option>
+              <option value="heels">High Heels Elegan Stiletto - Rp 379.000</option>
+              <option value="snapback">Topi Snapback Urban - Rp 129.000</option>
+              <option value="blazer">Blazer Wanita Elegan - Rp 499.000</option>
+              <option value="sneakers">Sneakers Chunky Retro - Rp 545.000</option>
+              <option value="tas">Tas Selempang Mini Kulit - Rp 299.000</option>
+              <option value="cardigan">Cardigan Rajut Oversize - Rp 235.000</option>
+              <option value="batik">Kemeja Batik Modern - Rp 319.000</option>
+              <option value="sandal">Sandal Slide Minimalis - Rp 149.000</option>
+              <option value="chino">Celana Chino Slim Pria - Rp 315.000</option>
+              <option value="rok">Rok Mini Pleated Pastel - Rp 189.000</option>
+              <option value="ikatpinggang">Ikat Pinggang Kulit Premium - Rp 145.000</option>
+              <option value="dompet">Dompet Pria Bifold Kulit - Rp 175.000</option>
+            </select>
+            <span class="error-msg" id="produkError"></span>
+          </div>
+
+          <!-- INPUT 5: radio -->
+          <div class="form-group">
+            <label>Metode Pengiriman <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="reguler" required />
+                <span class="radio-custom"></span>
+                Reguler (3–5 hari) — Gratis
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="express" />
+                <span class="radio-custom"></span>
+                Express (1–2 hari) — Rp 25.000
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="sameday" />
+                <span class="radio-custom"></span>
+                Same Day — Rp 50.000
+              </label>
+            </div>
+            <span class="error-msg" id="pengirimanError"></span>
+          </div>
+
+          <!-- Checkbox tambahan -->
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="setuju" name="setuju" required />
+              <span class="checkbox-custom"></span>
+              Saya menyetujui <a href="#" class="link">syarat & ketentuan</a> yang berlaku
+            </label>
+            <span class="error-msg" id="setujuError"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Reset</button>
+            <button type="submit" class="btn btn-primary">Pesan Sekarang →</button>
+          </div>
+
+        </form>
+
+        <!-- Pesan sukses -->
+        <div class="success-msg" id="successMsg" style="display:none;">
+          ✅ <strong>Pesanan berhasil dikirim!</strong> Kami akan segera menghubungi Anda.
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOAL 5: DOM Manipulation — Katalog Dinamis
+         ============================================= -->
+    <section id="katalog" class="catalog-section">
+      <div class="catalog-inner">
+      <h2 class="section-title">Katalog <span>Dinamis</span></h2>
+      <p class="section-subtitle">Tambah atau hapus produk secara dinamis (DOM JavaScript)</p>
+
+      <!-- Form tambah item -->
+      <div class="catalog-add-form">
+        <h3>Tambah Produk Baru</h3>
+        <div class="add-form-row">
+          <input type="text" id="newNama" placeholder="Nama Produk" />
+          <input type="text" id="newKategori" placeholder="Kategori (mis. Wanita)" />
+          <input type="number" id="newHarga" placeholder="Harga (Rp)" min="1" />
+          <input type="text" id="newEmoji" placeholder="Emoji (mis. 🧥)" maxlength="2" />
+          <button class="btn btn-primary" onclick="tambahProduk()">+ Tambah</button>
+        </div>
+        <span class="error-msg" id="addError"></span>
+      </div>
+
+      <!-- Daftar produk dinamis -->
+      <div class="product-grid" id="dynamicProducts"></div>
+    </section>
+
+  </main>
+
+  <!-- TAG SEMANTIK 5: <footer> -->
+  <footer id="tentang" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">👗</span>
+          <span class="logo-text">GO Apparel</span>
+        </div>
+        <p>Fashion terkini dengan harga terjangkau untuk semua kalangan.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#beli">Beli</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak</h4>
+        <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99f0f7fff6d9eaede0f5fcf1ecfbb7f0fd">[fachrurozy279@gmail.com]</a></p>
+        <p>📞 0812-6059-3817</p>
+        <p>📍 Medan, Sumatera Utara</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GO Apparel. Hak cipta dilindungi undang-undang.</p>
+    </div>
+  </footer>
